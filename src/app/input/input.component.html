@@ -1,0 +1,28 @@
+<div class="flex justify-center mt-70">
+  <div class="flex gap-40 items-center">
+    <div class="flex flex-col gap-5">
+      <div class="flex flex-col">
+        <label for="link">link</label>
+        <input
+          class="w-50 h-8 bg-neutral-300 text-black rounded-md text-[15px] p-2.5 shadow-md focus:outline-none"
+          id="link"
+          #inputRef
+        />
+      </div>
+      <button
+        class="w-20 h-10 text-white bg-blue-700 shadow-md rounded-xl cursor-pointer hover:bg-blue-800 transition-colors"
+        (click)="generateQR(inputRef.value)"
+      >
+        genera
+      </button>
+    </div>
+    <div class="w-55 h-55 rounded-xl flex justify-center items-center shadow-xl bg-black">
+      <qrcode
+        [qrdata]="qrData"
+        [width]="200"
+        [errorCorrectionLevel]="'M'"
+        [allowEmptyString]="true"
+      ></qrcode>
+    </div>
+  </div>
+</div>
